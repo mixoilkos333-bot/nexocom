@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>nexoku.net — маркетплейс игр, соцсетей и ИИ</title>
+<meta name="claude:search" content="nexoku.net — торговая площадка в стиле PlayerOK. Разделы: игры (CS2, Dota 2, Minecraft, Roblox и другие), соцсети (Telegram, TikTok, Instagram, YouTube) и ИИ (ChatGPT, Claude). Аккаунты, предметы, валюта, звёзды Telegram, продвижение и услуги. Любой посетитель может выставить объявление с фото. Тёмный и светлый вид, удобно с телефона.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F1FB;--sf:#fff;--ink:#1D1838;--mut:#6B6690;--ln:#E1DDF2;--ac:#5B47E8;--on:#fff;--pr:#C2410C;--soft:#EAE6FF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120E24;--sf:#1D1738;--ink:#F0EDFF;--mut:#A39DC9;--ln:#32295A;--ac:#8E7CFF;--on:#14102A;--pr:#FFB454;--soft:#2A2250}}
+:root[data-theme="dark"]{--bg:#120E24;--sf:#1D1738;--ink:#F0EDFF;--mut:#A39DC9;--ln:#32295A;--ac:#8E7CFF;--on:#14102A;--pr:#FFB454;--soft:#2A2250}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.w{max-width:1000px;margin:0 auto;padding:0 14px 110px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--ln)}
+.hd{max-width:1000px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.logo{font:600 19px Unbounded,Onest,sans-serif;white-space:nowrap;display:flex;align-items:center;gap:7px;letter-spacing:-.02em}
+.logo i{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#5B47E8,#FF6A55);display:block}
+.q{flex:1;min-width:0;border:1px solid var(--ln);background:var(--sf);border-radius:12px;padding:10px 14px}
+.btn{background:var(--ac);color:var(--on);border-radius:12px;padding:10px 16px;font-weight:600;white-space:nowrap}
+.btn.ghost{background:var(--soft);color:var(--ac)}
+.hero{margin-top:14px;border-radius:24px;padding:26px 22px;color:#fff;background:radial-gradient(circle at 85% 20%,#FF6A55 0,transparent 45%),radial-gradient(circle at 10% 90%,#22D3EE 0,transparent 40%),linear-gradient(135deg,#3B2BB8,#6D3CF0);overflow:hidden;position:relative}
+.hero h1{margin:0 0 8px;font:600 26px/1.15 Unbounded,Onest,sans-serif;max-width:560px}
+.hero p{margin:0 0 16px;max-width:480px;opacity:.92}
+.hero .btn{background:#fff;color:#3B2BB8}
+h2{font-size:18px;margin:24px 0 10px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.g{background:var(--sf);border:1px solid var(--ln);border-radius:16px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.g:hover,.card:hover{border-color:var(--ac)}
+.g .im{aspect-ratio:3/2}
+.g b{font-weight:600;line-height:1.2;padding:9px 11px 0}.g span{font-size:12px;color:var(--mut);padding:0 11px 10px}
+.im{position:relative;background:var(--soft);overflow:hidden}
+.im svg,.im img{width:100%;height:100%;display:block;object-fit:cover}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chip{flex:none;padding:8px 14px;border-radius:20px;background:var(--sf);border:1px solid var(--ln)}
+.chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.card .im{aspect-ratio:16/9}
+.bd{position:absolute;left:8px;top:8px;background:rgba(10,6,30,.65);color:#fff;font-size:12px;padding:3px 9px;border-radius:10px;backdrop-filter:blur(4px)}
+.bo{padding:11px 12px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card .t{font-weight:600;line-height:1.3}
+.tag{font-size:12px;padding:2px 9px;border-radius:10px;background:var(--soft);color:var(--ac);align-self:flex-start}
+.f{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px;gap:8px}
+.price{font-weight:600;font-size:18px;color:var(--pr)}
+.sel{font-size:12px;color:var(--mut);text-align:right}
+.ph{border-radius:22px;overflow:hidden;margin-top:12px;position:relative;aspect-ratio:21/7;min-height:120px}
+.ph .im{position:absolute;inset:0}
+.ph h1{position:absolute;left:18px;bottom:14px;margin:0;color:#fff;font:600 26px Unbounded,Onest,sans-serif;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.back{color:var(--ac);padding:12px 0 0;font-weight:500}
+.empty{padding:28px;text-align:center;color:var(--mut);background:var(--sf);border:1px dashed var(--ln);border-radius:16px;grid-column:1/-1}
+.ov{position:fixed;inset:0;z-index:40;background:rgba(10,6,30,.6);display:none;align-items:flex-end;justify-content:center}
+.ov.show{display:flex}
+.sh{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+@media(min-width:600px){.ov{align-items:center}.sh{border-radius:22px}}
+.sh h3{margin:0 0 6px;font-size:20px}
+.sh .im{aspect-ratio:16/9;border-radius:16px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.sh input,.sh select,.sh textarea{width:100%;border:1px solid var(--ln);background:var(--sf);border-radius:12px;padding:10px 12px}
+.sh textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:10px;margin-top:16px}.row .btn{flex:1}
+.err{color:#DC2626;font-size:13px;margin-top:8px;min-height:18px}
+.note{font-size:13px;color:var(--mut);margin:12px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+footer{margin-top:30px;color:var(--mut);font-size:13px}
+button[hidden]{display:none}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;gap:2px;padding:6px;border-radius:44px 44px 26px 26px;background:var(--sf);border:1px solid var(--ln);box-shadow:0 8px 28px rgba(20,10,60,.28);width:min(92vw,420px)}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:30px 30px 18px 18px;font-size:11px;color:var(--mut)}
+.nav button.on{background:var(--ac);color:var(--on)}
+.nav .ic{width:22px;height:22px}
+.nw{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:10px}.nw p{margin:6px 0}
+.cm{display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow:auto;padding:4px 0}
+.bb{max-width:80%;padding:8px 12px;border-radius:16px 16px 16px 4px;background:var(--sf);border:1px solid var(--ln);overflow-wrap:anywhere}
+.bb.me{align-self:flex-end;background:var(--ac);color:var(--on);border:0;border-radius:16px 16px 4px 16px}
+.cin{display:flex;gap:8px;margin-top:10px}
+.th{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--ln)}
+.prof{display:flex;gap:14px;align-items:center;margin-top:16px}.av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#5B47E8,#FF6A55);color:#fff;display:grid;place-items:center;font:600 26px Unbounded,Onest,sans-serif;flex:none}
+.ar{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--ln)}.ar label{margin:0}
+</style>
+<style>#ov{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}</style></head>
+<body>
+<header><div class="hd"><button class="logo" id="home"><i></i><span id="sn">nexoku</span></button><input class="q" id="q" type="search" placeholder="Игра, соцсеть или товар" aria-label="Поиск"><button class="btn ghost" id="adm" hidden>Админ</button><button class="btn" id="add">Продать</button></div></header>
+<div class="w" id="view"></div>
+<div class="ov" id="ov"><div class="sh" id="sh"></div></div>
+<div class="toast" id="toast"></div>
+<nav class="nav" id="nav" aria-label="Разделы"></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script>
+(()=>{
+
+const SB_URL='https://eshvruruhetqxrhyrnlq.supabase.co',SB_KEY='sb_publishable_NaE7v-9aEzfP168P9u-n9A_aOiaiH_A',BLOB=SB_URL+'/storage/v1/object/public/img/';
+const sb=supabase.createClient(SB_URL,SB_KEY);let SES=null;
+const parts=p=>{const a=p.split('/');return{parent:a.slice(0,-1).join('/'),id:a[a.length-1]}};
+const snap=r=>({docs:r.map(x=>({id:x.id,data:()=>x.data}))});
+async function rows(parent){const{data,error}=await sb.from('docs').select('id,data').eq('parent',parent);if(error)throw error;return data}
+function live(parent,fn,ok,err){let dead=0;const run=()=>fn().then(x=>{if(!dead)ok(x)}).catch(e=>{if(!dead&&err)err(e)});run();
+ const ch=sb.channel('c'+Math.random().toString(36).slice(2)).on('postgres_changes',{event:'*',schema:'public',table:'docs',filter:'parent=eq.'+parent},run).subscribe();return()=>{dead=1;sb.removeChannel(ch)}}
+function Q(coll,f,ord,lim){const q={where:(a,o,v)=>Q(coll,(f||[]).concat([[a,v]]),ord,lim),orderBy:(a,d)=>Q(coll,f,[a,d||'asc'],lim),limit:n=>Q(coll,f,ord,n),
+ async get(){let r=await rows(coll);if(f)r=r.filter(x=>f.every(([a,v])=>x.data[a]===v));if(ord)r.sort((x,y)=>(x.data[ord[0]]>y.data[ord[0]]?1:-1)*(ord[1]==='desc'?-1:1));if(lim)r=r.slice(0,lim);return snap(r)},
+ onSnapshot:(ok,err)=>live(coll,()=>q.get(),ok,err),doc:id=>DOCREF(coll+'/'+id)};return q}
+function DOCREF(path){const{parent,id}=parts(path);const get=async()=>{const{data,error}=await sb.from('docs').select('data').eq('parent',parent).eq('id',id).maybeSingle();if(error)throw error;return{exists:!!data,id,data:()=>data?data.data:undefined}};
+ return{get,async set(d){const{error}=await sb.from('docs').upsert({parent,id,data:d});if(error)throw error},async delete(){const{error}=await sb.from('docs').delete().eq('parent',parent).eq('id',id);if(error)throw error},onSnapshot:(ok,err)=>live(parent,get,ok,err)}}
+window.claude={use:async n=>{
+ if(n==='db')return{collection:c=>Q(c),doc:p=>DOCREF(p)};
+ if(n==='user'){const{data}=await sb.auth.getSession();SES=data.session;if(!SES)return null;return{id:async()=>SES.user.id,isOwner:async()=>{const{data}=await sb.from('owners').select('uid').maybeSingle();return!!data}}}
+ if(n==='assets')return{upload:async f=>{try{const m=await createImageBitmap(f),k=Math.min(1,1200/Math.max(m.width,m.height)),cn=document.createElement('canvas');cn.width=m.width*k;cn.height=m.height*k;cn.getContext('2d').drawImage(m,0,0,cn.width,cn.height);const z=await new Promise(o=>cn.toBlob(o,'image/jpeg',.85));if(z)f=z}catch(e){}const id=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');const{error}=await sb.storage.from('img').upload(id,f,{contentType:f.type});if(error)throw error;return{id}}};
+ return null}};
+
+window.sb=sb;window.BLOB=BLOB;
+})();
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GR=[['all','Все'],['game','Игры'],['soc','Соцсети'],['ai','ИИ']];
+const CATS={acc:['Аккаунты','👤'],item:['Предметы','🎒'],cur:['Валюта','🪙'],svc:['Услуги','🛠️'],star:['Звёзды','⭐'],chan:['Каналы и боты','📣'],promo:['Продвижение','📈'],cont:['Монтаж и контент','🎬'],sub:['Аккаунты и подписки','🔑'],prm:['Промпты и настройка','💡']};
+const GC=['acc','item','cur','svc'];
+const P=[];const add=(g,id,n,e,c,cats)=>P.push({g,id,n,e,c,cats});
+[['cs2','Counter-Strike 2','🔫','#F59E0B'],['dota','Dota 2','⚔️','#DC2626'],['mc','Minecraft','⛏️','#16A34A'],['rbx','Roblox','🧱','#2563EB'],['fn','Fortnite','🪂','#7C3AED'],['gi','Genshin Impact','✨','#0EA5E9'],['val','Valorant','🎯','#E11D48'],['gta','GTA V Online','🚗','#059669'],['wow','World of Warcraft','🐉','#B45309'],['bs','Brawl Stars','⭐','#EAB308'],['pubg','PUBG','🪖','#64748B'],['so2','Standoff 2','🔪','#9333EA'],['cr','Clash Royale','👑','#0284C7'],['ml','Mobile Legends','🛡️','#DB2777'],['ap','Apex Legends','🏃','#EA580C'],['lol','League of Legends','🧙','#0D9488']].forEach(x=>add('game',...x,GC));
+add('soc','tg','Telegram','✈️','#229ED9',['acc','star','chan','svc']);
+add('soc','tt','TikTok','🎵','#EE1D52',['acc','promo','cont']);
+add('soc','ig','Instagram','📸','#C13584',['acc','promo','cont']);
+add('soc','yt','YouTube','▶️','#E11D1D',['acc','promo','cont']);
+add('ai','gpt','ChatGPT','🤖','#10A37F',['sub','prm','svc']);
+add('ai','cl','Claude','🧠','#D97757',['sub','prm','svc']);
+const G=Object.fromEntries(P.map(p=>[p.id,p]));
+const CATS0=Object.fromEntries(Object.entries(CATS).map(([k,v])=>[k,v[0]]));P.forEach(p=>p.n0=p.n);
+function hs(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
+function cv(p,seed,big){if(/^[0-9a-f]{32}$/.test(p.b||''))return `<img src="${BLOB}${p.b}" alt="">`;const r=hs(seed+p.id),c=p.c,a=(r%5)*14,id='c'+r;let s=`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#1B1240"/></linearGradient><pattern id="p${id}" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><path d="M0 12h24M12 0v24" stroke="#fff" stroke-opacity=".07"/></pattern></defs><rect width="320" height="200" fill="url(#${id})"/><rect width="320" height="200" fill="url(#p${id})"/>`;
+ for(let i=0;i<3;i++)s+=`<circle cx="${(r*(i+3))%320}" cy="${(r*(i+7))%200}" r="${40+(r*(i+1))%70}" fill="#fff" opacity=".08"/>`;
+ s+=`<circle cx="${big?250:160}" cy="100" r="62" fill="#fff" opacity=".14"/><text x="${big?250:160}" y="${big?128:130}" font-size="${big?74:78}" text-anchor="middle">${p.e}</text></svg>`;return s}
+const D=(g,c,t,d,p,s,r,n,a)=>({id:'d'+g+a,demo:1,game:g,cat:c,title:t,desc:d,price:p,seller:s,rate:r,sales:n,t:Date.now()-a*3600e3});
+const DEMO=[
+D('cs2','acc','Аккаунт Prime, 2000 часов, значки','Чистый аккаунт без банов, почта в комплекте.',4500,'ProTrader',4.9,312,3),
+D('cs2','svc','Коучинг по CS2: разбор демок','Час разбора ваших матчей, раскидки и позиции.',1200,'AimLab_Kir',4.8,96,9),
+D('dota','svc','Калибровка MMR с 3 до 4к','Играет игрок 5к+, быстрый старт.',2900,'MidOrFeed',4.7,140,5),
+D('mc','acc','Лицензия Minecraft Java + Bedrock','Полный доступ, оригинальная почта.',900,'BlockMaster',5.0,201,14),
+D('rbx','cur','1000 Robux быстро','Передача через геймпасс, без доступа к аккаунту.',650,'RobuxPlus',4.8,520,2),
+D('gi','svc','Фарм ресурсов и Бездна','Соберу материалы и закрою сложные испытания.',700,'Paimon_Help',4.9,189,7),
+D('gta','cur','5 млн GTA$ на ваш аккаунт','Безопасная схема, без риска для персонажа.',1100,'LosSantosPro',4.5,263,11),
+D('tg','star','500 Telegram Stars','Звёзды отправляются на ваш аккаунт, быстрая выдача.',800,'StarShop',4.9,410,1),
+D('tg','acc','Аккаунт Telegram с историей, 3 года','Старый аккаунт с номером, передача по договорённости.',1500,'OldGram',4.6,88,6),
+D('tg','chan','Канал про крипту, 8 000 подписчиков','Живая аудитория, статистика открыта, передача владения.',12000,'ChanSeller',4.7,19,20),
+D('tg','svc','Настрою бота для канала','Автопостинг, приветствие, опросы. Срок 1–2 дня.',2500,'BotSmith',4.9,63,12),
+D('tt','promo','Продвижение TikTok: раскрутка ролика','Органический охват, отчёт по результатам.',1800,'ViralLab',4.6,151,8),
+D('tt','cont','Монтаж коротких видео под TikTok','10 роликов в месяц, субтитры и музыка.',4000,'CutMaster',4.9,77,16),
+D('ig','promo','Ведение Instagram: контент-план на месяц','Темы, рубрики, оформление профиля.',3500,'SMM_Alina',4.8,54,13),
+D('yt','cont','Превью и оформление канала YouTube','Три варианта превью, баннер и аватар.',1500,'ThumbPro',4.9,102,10),
+D('yt','promo','Аудит канала и советы по росту','Разберу ваш канал и дам план на 30 дней.',2000,'GrowthTube',4.7,41,24),
+D('gpt','prm','Пак промптов для учёбы и работы','100 готовых промптов, инструкция и примеры.',500,'PromptHub',4.8,230,4),
+D('gpt','svc','Автоматизация задач с ChatGPT','Настрою рабочие сценарии: отчёты, письма, анализ данных.',3000,'AutoDev',4.9,36,17),
+D('cl','prm','Готовые инструкции для Claude: работа с текстом','Набор системных промптов для статей, писем и редактуры.',600,'TextLab',4.7,58,15),
+D('cl','svc','Научу работать с Claude за час','Практика на ваших задачах, записи и шпаргалка.',1200,'AIMentor',4.9,29,28)
+];
+let live=[],db=null,assets=null,q='',cat='all',sort='new',grp='all',S={},owner=false,uid=null,prof=null,msgs=[],threads=[],news=[],dm=null,tun=null,tid=null,wal={bal:0,tx:[]};
+const all=()=>[].concat(live).sort((a,b)=>b.t-a.t);
+const money=n=>(Number(n)||0).toLocaleString('ru-RU')+' ₽';
+const okImg=l=>/^[0-9a-f]{32}$/.test(l.img||'');
+const pic=(l,big)=>okImg(l)?`<img src="${BLOB}${l.img}" alt="" loading="lazy">`:cv(G[l.game],l.id,big);
+const cname=k=>(CATS[k]||['—','•']);
+function card(l){const p=G[l.game],c=cname(l.cat);return `<button class="card" data-id="${esc(l.id)}"><div class="im">${pic(l)}<span class="bd">${esc(p.n)}</span></div><div class="bo"><span class="tag">${c[1]} ${c[0]}</span><div class="t">${esc(l.title)}</div><div class="f"><span class="price">${money(l.price)}</span><span class="sel">${esc(l.seller)}<br>★ ${Number(l.rate)||'новый'}</span></div></div></button>`}
+function match(l){const s=q.trim().toLowerCase();return !s||(l.title+' '+G[l.game].n+' '+l.desc+' '+cname(l.cat)[0]).toLowerCase().includes(s)}
+function view(){
+ const h=location.hash.slice(1),pid=h.startsWith('g-')?h.slice(2):null,p=pid&&G[pid],v=$('#view');renderNav(h);if(h==='news')return newsView(v);if(h==='chats')return chatsView(v);if(h==='me'){meView(v);return window.secs&&secs(v)}if(h==='ch')return window.chView&&chView(v);
+ if(!p){
+  const s=q.trim().toLowerCase(),ps=P.filter(x=>(grp==='all'||x.g===grp)&&(!s||x.n.toLowerCase().includes(s)));
+  const ls=all().filter(match).slice(0,12);
+  v.innerHTML=`<div class="hero"><h1>${esc(S.heroTitle||'Покупайте и продавайте цифровое')}</h1><p>${esc(S.heroText||'Игры, соцсети и ИИ: аккаунты, валюта, звёзды и услуги от людей. Выставьте свой товар за минуту.')}</p><button class="btn" data-a="sell">Выставить товар</button></div>
+  <div class="chips">${GR.map(g=>`<button class="chip ${grp===g[0]?'on':''}" data-grp="${g[0]}">${g[1]}</button>`).join('')}</div>
+  <div class="games">${ps.map(x=>{const n=all().filter(l=>l.game===x.id).length;return `<button class="g" data-g="${x.id}"><div class="im">${cv(x,'t')}</div><b>${esc(x.n)}</b><span>${n} объявл.</span></button>`}).join('')||'<div class="empty">Ничего не найдено в каталоге.</div>'}</div>
+  <h2>Свежие объявления</h2><div class="list">${ls.map(card).join('')||'<div class="empty">Ничего не найдено.</div>'}</div>
+  <footer>nexoku.net. Правила некоторых платформ запрещают передачу аккаунтов: проверяйте условия перед сделкой.</footer>`;
+ }else{
+  let ls=all().filter(l=>l.game===pid&&(cat==='all'||l.cat===cat)&&match(l));
+  if(sort==='p')ls.sort((a,b)=>a.price-b.price);
+  v.innerHTML=`<button class="back" data-a="home">← Каталог</button><div class="ph"><div class="im">${cv(p,'h',1)}</div><h1>${esc(p.n)}</h1></div><div class="chips"><button class="chip ${cat==='all'?'on':''}" data-c="all">Все</button>${p.cats.map(k=>`<button class="chip ${cat===k?'on':''}" data-c="${k}">${CATS[k][1]} ${CATS[k][0]}</button>`).join('')}<button class="chip ${sort==='p'?'on':''}" data-a="sort">Сначала дешевле</button></div><h2>${ls.length} объявл.</h2><div class="list">${ls.map(card).join('')||`<div class="empty">Здесь пока пусто. Станьте первым, кто выставит товар или услугу.<br><br><button class="btn" data-a="sell">Выставить</button></div>`}</div>`;
+ }}
+function applyS(){const n=S.name||'nexoku';$('#sn').textContent=n;document.title=n+' — маркетплейс игр, соцсетей и ИИ';P.forEach(p=>{const o=(S.products||{})[p.id]||{};p.n=o.name||p.n0;p.b=o.banner||''});for(const k in CATS)CATS[k][0]=(S.cats||{})[k]||CATS0[k]}
+function admin(){if(!(owner||mod)||!db)return toast('Админ-панель недоступна');
+ if(!owner){open('<h3>Панель модератора</h3><p class="note">Вы можете отвечать пользователям в чатах поддержки и смотреть список аккаунтов.</p><div class="row" style="flex-wrap:wrap"><button class="btn ghost" data-a="supp">Чаты поддержки</button><button class="btn ghost" data-a="accts">Аккаунты</button></div><div class="row"><button class="btn ghost" data-a="close">Закрыть</button></div>');return}
+ open(`<h3>Админ-панель</h3><div class="row" style="margin:0 0 6px;flex-wrap:wrap"><button class="btn ghost" data-a="inbox">Заявки${allreqs.length?' ('+allreqs.length+')':''}</button><button class="btn ghost" data-a="supp">Чаты</button><button class="btn ghost" data-a="accts">Аккаунты</button><button class="btn ghost" data-a="mods">Модераторы</button></div><h2>Новости</h2><input id="nt" maxlength="80" placeholder="Заголовок"><textarea id="nx" maxlength="600" placeholder="Текст новости" style="margin-top:8px"></textarea><button class="btn" data-a="pubnews" style="margin-top:8px">Опубликовать новость</button><h2>Сайт</h2><label for="an">Название сайта</label><input id="an" maxlength="30" value="${esc(S.name||'nexoku')}"><label for="at">Заголовок на главной</label><input id="at" maxlength="80" value="${esc(S.heroTitle||'')}" placeholder="Покупайте и продавайте цифровое"><label for="ax">Текст на главной</label><textarea id="ax" maxlength="200">${esc(S.heroText||'')}</textarea><h2>Реквизиты для пополнений</h2><label for="pc">Номер карты</label><input id="pc" maxlength="30" inputmode="numeric" value="${esc(S.card||'')}"><label for="pk">Банк</label><input id="pk" maxlength="30" value="${esc(S.bank||'')}"><label for="pf">Получатель</label><input id="pf" maxlength="40" value="${esc(S.holder||'')}"><h2>Каталоги: название и баннер</h2>${P.map(p=>`<div class="ar"><label>${esc(p.n0)}</label><input data-pn="${p.id}" maxlength="30" value="${esc(p.n)}"><input type="file" data-pb="${p.id}" accept="image/png,image/jpeg,image/webp">${p.b?`<button class="btn ghost" data-a="rb" data-pid="${p.id}">Убрать баннер</button>`:''}</div>`).join('')}<h2>Категории</h2>${Object.keys(CATS).map(k=>`<div class="ar"><label>${CATS[k][1]} ${esc(CATS0[k])}</label><input data-cn="${k}" maxlength="30" value="${esc(CATS[k][0])}"></div>`).join('')}<div class="err" id="ae"></div><div class="row"><button class="btn ghost" data-a="close">Закрыть</button><button class="btn" data-a="saveadm">Сохранить</button></div>`)}
+async function saveAdm(){const e=$('#ae');if(!owner||!db)return;e.textContent='Сохраняю…';
+ try{const n={name:$('#an').value.trim()||'nexoku',heroTitle:$('#at').value.trim(),heroText:$('#ax').value.trim(),card:$('#pc').value.trim(),bank:$('#pk').value.trim(),holder:$('#pf').value.trim(),products:{},cats:{}};
+  for(const p of P){const nm=document.querySelector(`[data-pn="${p.id}"]`).value.trim(),f=document.querySelector(`[data-pb="${p.id}"]`).files[0];let b=p.b||'';
+   if(f){if(f.size>26214400)throw new Error('big');if(!assets)throw new Error('as');b=(await assets.upload(f)).id}
+   n.products[p.id]={name:nm&&nm!==p.n0?nm:'',banner:b}}
+  for(const k in CATS){const v=document.querySelector(`[data-cn="${k}"]`).value.trim();n.cats[k]=v&&v!==CATS0[k]?v:''}
+  await db.doc('settings/site').set(n);S=n;applyS();view();close();toast('Сохранено')}
+ catch(x){e.textContent=x.message==='big'?'Файл слишком большой.':'Ошибка: '+x.message+'. Не удалось сохранить. Откройте сайт под аккаунтом владельца.'}}
+async function rmBanner(id){if(!owner||!db)return;S.products=S.products||{};S.products[id]=Object.assign({},S.products[id],{banner:''});try{await db.doc('settings/site').set(S);applyS();view();admin()}catch(x){toast('Не удалось убрать баннер')}}
+async function delListing(id){const l=live.find(x=>x.id===id);if(!l||!db||!(owner||l.uid===uid))return;try{const it=Object.assign({},lst[l.uid]);delete it[id];await db.doc('listings/'+l.uid).set({items:it});close();toast('Объявление удалено')}catch(x){toast('Не удалось удалить')}}
+function goNav(k){if(k==='sell'){close();return sell()}close();scrollTo(0,0);cat='all';sort='new';if(!k){q='';$('#q').value=''}location.hash=k;view()}
+function renderNav(h){const T=[['','Главная','M4 11l8-7 8 7v9h-5v-6H9v6H4z'],['news','Новости','M5 4h11a2 2 0 012 2v13H7a2 2 0 01-2-2zM18 8h2v9a2 2 0 01-2 2M8 8h6M8 12h6'],['ch','Каналы','M4 10v4h3l9 5V5L7 10zM19 9v6'],['sell','Продать','M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z'],['chats','Чаты','M4 5h16v11H10l-6 4z'],['me','Профиль','M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-5 15-5 16 0']];const cur=['news','ch','chats','me'].includes(h)?h:'';
+ $('#nav').innerHTML=T.map(t=>`<button data-nav="${t[0]}" class="${t[0]===cur?'on':''}" aria-label="${t[1]}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${t[2]}"/></svg><span>${t[1]}</span></button>`).join('')}
+function newsView(v){const base=[{id:'w',title:'Добро пожаловать в '+(S.name||'Nexoku'),text:'Здесь будут новости площадки: обновления, новые каталоги и акции.',t:Date.now()-864e5}];const ls=news.length?news:base;
+ v.innerHTML='<h2>Новости</h2>'+ls.map(n=>`<div class="nw"><b>${esc(n.title)}</b><p>${esc(n.text)}</p><span class="sel">${new Date(n.t).toLocaleDateString('ru-RU')}</span>${owner&&n.id!=='w'?`<br><button class="btn ghost" data-a="delnews" data-x="${esc(n.id)}" style="margin-top:8px">Удалить</button>`:''}</div>`).join('')}
+function chatsView(v){if($('#cm')){renderMsgs();return}
+ if(!uid||!db){v.innerHTML='<h2>Чаты</h2><div class="empty">Войдите в аккаунт во вкладке «Профиль».</div>';return}
+ v.innerHTML=`<h2>Чаты</h2><div class="chips"><button class="chip ${ctab==='nx'?'on':''}" data-ct="nx">nexoku</button><button class="chip ${ctab==='sp'?'on':''}" data-ct="sp">поддержка</button></div><div class="cm" id="cm"></div>${ctab==='sp'?'<div class="cin"><input class="q" id="ci" maxlength="500" placeholder="Напишите в поддержку" aria-label="Сообщение"><button class="btn" data-a="sendsup">Отправить</button></div>':'<p class="note">Официальные сообщения площадки. Здесь нельзя отвечать, по вопросам пишите в «поддержка».</p>'}`;renderMsgs()}
+function renderMsgs(){const e=$('#cm');if(!e)return;const L=ctab==='nx'?notes:msgs;
+ e.innerHTML=L.length?L.map(m=>{if(ctab==='nx')return `<div class="bb"><div class="sel" style="text-align:left"><b>nexoku</b></div>${esc(m.text)}</div>`;const me=m.by?m.by===uid:m.from==='user',w=who(m.by);return `<div class="bb ${me?'me':''}">${!me&&w?`<div class="sel" style="text-align:left"><b>${w}</b></div>`:''}${esc(m.text)}</div>`}).join(''):`<div class="empty">${ctab==='nx'?'Здесь будут сообщения от площадки.':'Задайте вопрос, мы ответим здесь.'}</div>`;e.scrollTop=e.scrollHeight}
+async function sendSupport(){const i=$('#ci'),t=i&&i.value.trim();if(!t||!uid||!db)return;i.value='';const now=Date.now();
+ try{await db.collection('support/'+uid+'/msgs').doc('m'+now.toString(36)+Math.random().toString(36).slice(2,5)).set({from:'user',by:uid,text:t.slice(0,500),t:now});await db.doc('support/'+uid).set({name:prof?prof.name:'Гость',last:t.slice(0,80),t:now})}catch(x){toast('Не удалось отправить. Нужен доступ участника.')}}
+let authed=false,cred=null,credLoaded=false,profs=[];
+const ses=()=>{try{return sessionStorage.getItem('nx'+uid)==='1'}catch(e){return false}},ses1=()=>{try{sessionStorage.setItem('nx'+uid,'1')}catch(e){}};
+async function hp(p,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:120000,hash:'SHA-256'},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function meForm(v){const reg=!prof||!cred;v.innerHTML=`<h2>${reg?'Регистрация':'Изменить профиль'}</h2><div class="nw">${reg?`<label for="pl">Логин (латиница, цифры, _)</label><input class="q" id="pl" maxlength="20" autocomplete="username" style="width:100%" value="${esc(prof&&prof.login||'')}">`:''}<label for="pn">Имя на сайте</label><input class="q" id="pn" maxlength="30" style="width:100%" value="${esc(prof?prof.name:'')}"><label for="pa">О себе</label><textarea class="q" id="pa" maxlength="200" style="width:100%;min-height:80px">${esc(prof?prof.about||'':'')}</textarea>${reg?`<label for="pw">Пароль (от 6 символов)</label><input class="q" id="pw" type="password" autocomplete="new-password" style="width:100%"><label for="pw2">Повторите пароль</label><input class="q" id="pw2" type="password" autocomplete="new-password" style="width:100%">`:''}<div class="err" id="pe"></div><button class="btn" data-a="saveprof" style="margin-top:10px">${reg?'Зарегистрироваться':'Сохранить'}</button></div>`}
+function loginForm(v){v.innerHTML=`<h2>Вход</h2><div class="nw"><label for="ll">Логин</label><input class="q" id="ll" autocomplete="username" style="width:100%"><label for="lp">Пароль</label><input class="q" id="lp" type="password" autocomplete="current-password" style="width:100%"><div class="err" id="le"></div><button class="btn" data-a="login" style="margin-top:10px">Войти</button></div>`}
+async function doLogin(){const l=$('#ll').value.trim().toLowerCase(),p=$('#lp').value,e=$('#le'),bad='Неверная почта или пароль.';if(!cred||!prof||l!==prof.login)return e.textContent=bad;
+ try{if(await hp(p,cred.salt)!==cred.h)return e.textContent=bad}catch(x){return e.textContent='Ошибка входа.'}authed=true;ses1();meView($('#view'),1)}
+function accts(){if(!(owner||mod))return;open(`<h3>Аккаунты</h3>${profs.map(p=>`<div class="th"><span><b>${esc(p.name)}</b><br><span class="sel" style="text-align:left">@${esc(p.login||'—')}</span></span><span class="sel">${new Date(p.t).toLocaleDateString('ru-RU')}</span></div>`).join('')||'<div class="empty">Пока никого.</div>'}<p class="note">Пароли хранятся в зашифрованном виде и скрыты от всех, включая вас.</p><div class="row"><button class="btn ghost" data-a="close">Закрыть</button></div>`)}
+function meView(v,force){if(!force&&$('#pn'))return;
+ if(!db||!uid){authView(v);return}
+ if(prof&&!credLoaded){v.innerHTML='<h2>Профиль</h2><div class="empty">Загрузка…</div>';return}
+ if(!prof||!cred){meForm(v);return}
+ if(!authed){loginForm(v);return}
+ const my=all().filter(l=>l.uid===uid);
+ v.innerHTML=`<div class="prof"><div class="av">${esc((prof.name||'?')[0])}</div><div><b style="font-size:20px">${esc(prof.name)}</b> <span class="tag">${owner?'владелец':mod?'модератор':'пользователь'}</span><div class="sel" style="text-align:left">${esc(prof.about||'')}</div></div></div><div class="row" style="margin-top:12px"><button class="btn ghost" data-a="editprof">Изменить</button><button class="btn ghost" data-a="logout">Выйти</button><button class="btn" data-a="sell">Выставить товар</button></div><div class="nw" style="margin-top:14px"><b>Кошелёк</b><div class="price" style="font-size:26px;margin:6px 0">${rub(wal.bal)}</div><p class="sel" style="text-align:left">Комиссия площадки с пополнений ${FT*100}%, с продаж ${FS*100}%.</p>${['top','out','buy'].filter(k=>myreq[k]).map(k=>`<div class="sel" style="text-align:left">⏳ ${k==='top'?'Пополнение':k==='out'?'Вывод':'Покупка'} ${rub(k==='buy'?myreq.buy.price:myreq[k].a)} проверяется</div>`).join('')}<div class="row"><button class="btn ghost" data-a="payout">Вывести</button><button class="btn" data-a="topup">Пополнить</button></div>${(wal.tx||[]).slice(0,6).map(t=>`<div class="sel" style="text-align:left;margin-top:6px">${t.k==='top'?`+${rub(t.net)} (пополнение ${rub(t.a)}, комиссия ${rub(t.fee)})`:t.k==='sale'?`+${rub(t.net)} (продажа ${rub(t.a)}, комиссия ${rub(t.fee)})`:t.k==='buy'?`−${rub(t.a)} покупка`:t.k==='ref'?`+${rub(t.a)} возврат`:`−${rub(t.a)} вывод на карту`} · ${new Date(t.t).toLocaleDateString('ru-RU')}</div>`).join('')}</div>${Object.entries(myord).filter(([k,o])=>o.st==='hold').map(([k,o])=>`<div class="nw"><b>${esc(o.title)}</b> · ${rub(o.price)}<p class="sel" style="text-align:left">Деньги удержаны до вашего подтверждения. Получили товар?</p><button class="btn" data-a="oconf" data-oid="${esc(k)}" ${myreq.conf?'disabled':''}>Получил, всё хорошо</button></div>`).join('')}<h2>Мои объявления</h2><div class="list">${my.map(card).join('')||'<div class="empty">Вы пока ничего не выставили.</div>'}</div>`}
+async function saveProf(){const n=$('#pn').value.trim(),a=$('#pa').value.trim(),e=$('#pe'),reg=!!$('#pw');if(n.length<2)return e.textContent='Имя: минимум 2 символа.';let l=prof&&prof.login||'';
+ if(reg){l=$('#pl').value.trim().toLowerCase();const p=$('#pw').value;if(!/^\S+@\S+\.\S+$/.test(l))return e.textContent='Введите настоящую почту.';if(p.length<6)return e.textContent='Пароль: минимум 6 символов.';if(p!==$('#pw2').value)return e.textContent='Пароли не совпадают.';
+  try{const q=await db.collection('profiles').where('login','==',l).get();if(q.docs.some(d=>d.id!==uid))return e.textContent='Эта почта уже занята.'}catch(x){}
+  try{const salt=crypto.randomUUID();await db.doc('data/users/'+uid+'/cred').set({salt,h:await hp(p,salt)})}catch(x){return e.textContent='Не удалось сохранить пароль.'}}
+ try{const t=(prof&&prof.t)||Date.now();await db.doc('profiles/'+uid).set({name:n,about:a,login:l,t});prof={name:n,about:a,login:l,t};authed=true;ses1();toast('Аккаунт сохранён');meView($('#view'),1)}catch(x){e.textContent='Не удалось сохранить. Нужен доступ участника.'}}
+function supp(){if(typeof tun==='function'){tun();tun=null}dm='list';suppList()}
+function suppList(){open(`<h3>Поддержка</h3>${threads.length?threads.map(t=>`<button class="th" data-a="thr" data-x="${esc(t.id)}"><span><b>${esc(t.name||'Гость')}</b><br><span class="sel" style="text-align:left">${esc(t.last||'')}</span></span><span class="sel">${new Date(t.t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</span></button>`).join(''):'<div class="empty">Обращений пока нет.</div>'}<div class="row"><button class="btn ghost" data-a="close">Закрыть</button></div>`)}
+function thr(id){if(typeof tun==='function')tun();dm='thr';tid=id;open(`<h3>Обращение</h3><div class="cm" id="tm"></div><div class="cin"><input class="q" id="ri" maxlength="500" placeholder="Ответ" aria-label="Ответ"><button class="btn" data-a="reply">Ответить</button></div><div class="row"><button class="btn ghost" data-a="supp">Назад</button></div>`);
+ tun=db.collection('support/'+id+'/msgs').orderBy('t').onSnapshot(s=>{const e=$('#tm');if(e){e.innerHTML=s.docs.map(d=>bub(d.data())).join('');e.scrollTop=e.scrollHeight}},()=>{})}
+async function reply(){const i=$('#ri'),t=i&&i.value.trim();if(!t||!tid||!(owner||mod))return;i.value='';const now=Date.now();try{await db.collection('support/'+tid+'/msgs').doc('a'+now.toString(36)).set({from:'admin',by:uid,text:t.slice(0,500),t:now})}catch(x){toast('Не удалось отправить')}}
+async function pubNews(){const t=$('#nt').value.trim(),x=$('#nx').value.trim();if(!owner||!db)return;if(!t||!x)return toast('Заполните заголовок и текст');try{await db.collection('news').doc('n'+Date.now().toString(36)).set({title:t.slice(0,80),text:x.slice(0,600),t:Date.now()});$('#nt').value='';$('#nx').value='';toast('Новость опубликована')}catch(e){toast('Не удалось опубликовать')}}
+async function delNews(id){if(!owner||!db)return;try{await db.collection('news').doc(id).delete();toast('Удалено')}catch(e){toast('Не удалось удалить')}}
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='ci')sendSupport();else if(e.target.id==='ri')reply();else if(e.target.id==='lp')doLogin()});
+const FT=.02,FS=.015,rd=n=>Math.round(n*100)/100;
+const rub=n=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽';
+let myreq={},allreqs=[],bals={},fees=0,pn=0,ords={},myord={},lst={};const busy={};
+async function setReq(p){await db.doc('reqs/'+uid).set(Object.assign({},myreq,{name:prof?prof.name:'Гость'},p))}
+let staff={},mod=false,thSub=0,pSub=0,ctab='nx',notes=[],atab='in';
+async function chatNote(t,to){const now=Date.now(),id=now.toString(36)+Math.random().toString(36).slice(2,4);if(to){await db.collection('notices/'+to+'/msgs').doc('n'+id).set({text:t.slice(0,500),t:now});return}
+ await db.collection('support/'+uid+'/msgs').doc('m'+id).set({from:'user',by:uid,text:t.slice(0,500),t:now});await db.doc('support/'+uid).set({name:prof?prof.name:'Гость',last:t.slice(0,80),t:now})}
+const who=u=>u&&u===staff.owner?'владелец':staff.mods&&staff.mods[u]?'поддержка':'';
+const bub=m=>{const w=who(m.by);return `<div class="bb ${m.from==='admin'||w?'me':''}">${w?`<div class="sel" style="text-align:left"><b>${w}</b></div>`:''}${esc(m.text)}</div>`};
+function modsView(){if(!owner)return;open(`<h3>Модераторы</h3>${Object.entries(staff.mods||{}).map(([u,x])=>`<div class="th"><span><b>${esc(x.name||'')}</b><br><span class="sel" style="text-align:left">@${esc(x.login)}</span></span><button class="btn ghost" data-a="modrm" data-u="${esc(u)}">Убрать</button></div>`).join('')||'<div class="empty">Модераторов пока нет.</div>'}<label for="ml">Логин пользователя</label><input id="ml" maxlength="21"><div class="err" id="mer"></div><div class="row"><button class="btn ghost" data-a="close">Закрыть</button><button class="btn" data-a="modadd">Добавить</button></div>`)}
+async function modAdd(){const l=$('#ml').value.trim().toLowerCase().replace(/^@/,''),e=$('#mer');if(!owner)return;
+ try{const q=await db.collection('profiles').where('login','==',l).get();if(!q.docs.length)return e.textContent='Такого логина нет.';const d=q.docs[0],u=d.id;if(u===uid)return e.textContent='Это вы, владелец.';
+  const mods=Object.assign({},staff.mods,{[u]:{login:l,name:d.data().name,t:Date.now()}});await db.doc('settings/staff').set({owner:uid,mods});staff={owner:uid,mods};
+  await chatNote('🛡️ Вас добавили в список модерации Nexoku. Теперь вам доступна кнопка «Админ» и префикс «модератор» в профиле. Вы можете открывать чаты поддержки и отвечать пользователям от имени «поддержка», решать их вопросы и смотреть список аккаунтов. Доступа к деньгам, заявкам и настройкам сайта у модераторов нет. Будьте вежливы и никогда не просите у людей пароли и данные карт.',u);modsView();toast('Модератор добавлен')}catch(x){e.textContent='Не удалось добавить.'}}
+async function modRm(u){if(!owner)return;const mods=Object.assign({},staff.mods);delete mods[u];try{await db.doc('settings/staff').set({owner:uid,mods});staff={owner:uid,mods};await chatNote('Вас убрали из списка модерации Nexoku. Панель «Админ» больше недоступна.',u);modsView()}catch(x){toast('Не удалось убрать')}}
+function need(){if(!db||!uid||!prof||!authed){toast('Войдите в аккаунт во вкладке «Профиль»');return 1}}
+function topUp(){if(need())return;if(myreq.top)return toast('Прошлое пополнение ещё проверяется');
+ open(`<h3>Пополнение</h3><label for="ta">Сумма, ₽</label><input id="ta" type="number" min="50" placeholder="Например, 1000"><p class="note" id="tn">С пополнения удерживается ${FT*100}%.</p><div class="nw"><b>Звёздами или криптой</b><p>Напишите <a href="https://t.me/nexoku" target="_blank" rel="noopener">@nexoku</a>, отправьте подарок или крипту, затем укажите сумму в ₽ и нажмите «Я оплатил».</p></div><div class="nw"><b>Или переведите на карту</b><p>${S.card?esc(S.card):'Владелец ещё не указал реквизиты'}<br>${esc(S.holder||'')} ${esc(S.bank||'')}</p><p class="sel" style="text-align:left">После перевода нажмите «Я оплатил». Деньги зачислят после проверки.</p></div><div class="err" id="te"></div><div class="row"><button class="btn ghost" data-a="close">Закрыть</button><button class="btn" data-a="topsend">Я оплатил</button></div>`);
+ $('#ta').addEventListener('input',e=>{const a=+e.target.value||0;$('#tn').textContent=`На баланс придёт ${rub(a-rd(a*FT))} (комиссия ${FT*100}%: ${rub(rd(a*FT))}).`})}
+async function topSend(){const a=Math.round(+$('#ta').value);if(!(a>=50&&a<=100000))return $('#te').textContent='Сумма от 50 до 100 000 ₽.';
+ try{await setReq({top:{a,t:Date.now()}});await chatNote(`💳 Пополнение ${a} ₽. Перевёл(а) на вашу карту, проверьте, пожалуйста.`);close();toast('Заявка отправлена')}catch(x){$('#te').textContent='Не удалось отправить заявку.'}}
+function payOut(){if(need())return;if(myreq.out)return toast('Прошлый вывод ещё обрабатывается');
+ open(`<h3>Вывод на карту</h3><p class="note">Доступно: ${rub(wal.bal)}</p><label for="oa">Сумма, ₽ (от 100)</label><input id="oa" type="number" min="100"><label for="oc">Номер вашей карты</label><input id="oc" inputmode="numeric" maxlength="23" placeholder="0000 0000 0000 0000"><label for="ok">Банк</label><input id="ok" maxlength="30"><div class="err" id="oe"></div><div class="row"><button class="btn ghost" data-a="close">Закрыть</button><button class="btn" data-a="outsend">Запросить вывод</button></div>`)}
+async function outSend(){const a=Math.round(+$('#oa').value),c=$('#oc').value.replace(/\s/g,''),k=$('#ok').value.trim(),e=$('#oe');
+ if(!(a>=100&&a<=wal.bal))return e.textContent='Сумма от 100 ₽ и не больше баланса.';if(!/^\d{16,19}$/.test(c))return e.textContent='Введите номер карты цифрами.';
+ try{await setReq({out:{a,card:c,bank:k,t:Date.now()}});await chatNote(`💸 Вывод ${a} ₽ на карту •••• ${c.slice(-4)} (${k||'банк не указан'}). Полный номер в «Заявках».`);close();toast('Заявка на вывод отправлена')}catch(x){e.textContent='Не удалось отправить заявку.'}}
+async function buyNow(id){const l=all().find(x=>x.id===id);if(!l||l.demo||!l.uid||l.uid===uid||need())return;if(myreq.buy)return toast('Прошлая покупка ещё проверяется');if(wal.bal<l.price)return toast('Не хватает денег, пополните баланс');
+ try{await setReq({buy:{lid:l.id,title:l.title.slice(0,60),price:l.price,seller:l.uid,sname:l.seller,t:Date.now()}});await chatNote(`🛒 Покупка «${l.title.slice(0,40)}» за ${l.price} ₽ у ${l.seller}`);close();toast('Заявка на покупку отправлена')}catch(x){toast('Не удалось отправить')}}
+function inbox(){if(!owner||!db)return;const bt=(r,k,o)=>`<button class="btn ${o?'':'ghost'}" data-a="dec" data-u="${esc(r.id)}" data-k="${k}" data-ok="${o}">${o?(k==='out'?'Отправил(а)':k==='buy'?'Провести':k==='conf'?'Выплатить':'Зачислить'):'Отклонить'}</button>`;
+ const rows=allreqs.map(r=>{const b=(bals[r.id]||{bal:0}).bal,n=esc(r.name||'Гость'),h=[];
+  if(r.top)h.push(`<div class="nw"><b>💳 Пополнение ${rub(r.top.a)}</b><p>${n}: зачислить ${rub(r.top.a-rd(r.top.a*FT))}, вам ${rub(rd(r.top.a*FT))}. Сначала проверьте поступление на карту.</p><div class="row" style="margin-top:6px">${bt(r,'top',0)}${bt(r,'top',1)}</div></div>`);
+  if(r.out)h.push(`<div class="nw"><b>💸 Вывод ${rub(r.out.a)}</b><p>${n}, баланс ${rub(b)}<br>Карта: <b>${esc(r.out.card)}</b> ${esc(r.out.bank||'')}</p><div class="row" style="margin-top:6px">${bt(r,'out',0)}${bt(r,'out',1)}</div></div>`);
+  if(r.buy)h.push(`<div class="nw"><b>🛒 Покупка за ${rub(r.buy.price)}</b><p>${n} (баланс ${rub(b)}) покупает «${esc(r.buy.title)}» у ${esc(r.buy.sname||'')}. Продавцу ${rub(rd(r.buy.price*(1-FS)))}, вам ${rub(rd(r.buy.price*FS))}.</p><div class="row" style="margin-top:6px">${bt(r,'buy',0)}${bt(r,'buy',1)}</div></div>`);
+  if(r.conf)h.push(`<div class="nw"><b>✅ Покупатель получил товар</b><p>${n}: выплатить продавцу по заказу.</p><div class="row" style="margin-top:6px">${bt(r,'conf',0)}${bt(r,'conf',1)}</div></div>`);
+  return h.join('')}).join('');
+ const held=Object.entries(ords).flatMap(([u,m])=>Object.entries(m).filter(([k,o])=>o.st==='hold').map(([k,o])=>`<div class="nw"><b>⏳ Удержано ${rub(o.price)}</b><p>«${esc(o.title)}», продавец ${esc(o.sname)}</p><div class="row" style="margin-top:6px"><button class="btn ghost" data-a="ord" data-u="${esc(u)}" data-oid="${esc(k)}" data-pay="0">Вернуть покупателю</button><button class="btn" data-a="ord" data-u="${esc(u)}" data-oid="${esc(k)}" data-pay="1">Выплатить продавцу</button></div></div>`)).join('');
+ open(`<h3>Заявки</h3><p class="note">Ваша комиссия за всё время: ${rub(fees)}</p>${rows||'<div class="empty">Новых заявок нет.</div>'}${held?'<h2>Сделки в ожидании</h2>'+held:''}<div class="row"><button class="btn ghost" data-a="close">Закрыть</button></div>`);dm='inbox'}
+async function payOrder(u,oid,pay){const o=(ords[u]||{})[oid];if(!owner||!o||o.st!=='hold')return;const now=Date.now(),L=(t,x)=>[t].concat(x||[]).slice(0,20);
+ if(pay){const fee=rd(o.price*FS),net=rd(o.price-fee),sb=bals[o.seller]||{bal:0,tx:[]};await db.doc('balances/'+o.seller).set({bal:rd(sb.bal+net),tx:L({k:'sale',a:o.price,fee,net,t:now},sb.tx)});await addFee(fee)}
+ else{const b=bals[u]||{bal:0,tx:[]};await db.doc('balances/'+u).set({bal:rd(b.bal+o.price),tx:L({k:'ref',a:o.price,t:now},b.tx)})}
+ await db.doc('orders/'+u).set(Object.assign({},ords[u],{[oid]:Object.assign({},o,{st:pay?'done':'ref'})}))}
+async function ordAct(u,oid,pay){try{await payOrder(u,oid,pay);await chatNote(pay?'✅ Сделка закрыта, продавцу выплачено.':'↩️ Деньги за заказ вернули на ваш баланс.',u);toast('Готово')}catch(e){toast('Не удалось')}}
+async function confirmOrder(oid){try{await setReq({conf:{oid}});await chatNote('✅ Получил товар по заказу, можно выплачивать продавцу.');toast('Подтверждено')}catch(e){toast('Не удалось')}}
+async function auto(){if(!owner||!db)return;for(const r of allreqs)for(const k of ['buy','conf']){const q=r[k];if(!q)continue;const key=r.id+k+(q.t||q.oid);if(busy[key])continue;
+ if(k==='buy'&&!(q.seller&&q.seller!==r.id&&(bals[r.id]||{bal:0}).bal>=q.price))continue;
+ const o=(ords[r.id]||{})[q.oid];if(k==='conf'&&!(o&&o.st==='hold'))continue;busy[key]=1;await decide(r.id,k,true)}}
+async function addFee(f){fees=rd(fees+f);await db.doc('fees/total').set({sum:fees})}
+async function decide(u,k,ok){if(!owner||!db)return;const r=allreqs.find(x=>x.id===u),q=r&&r[k];if(!q)return;const b=bals[u]||{bal:0,tx:[]},now=Date.now(),L=(t,x)=>[t].concat(x||[]).slice(0,20);let msg='❌ Заявка отклонена. Напишите сюда, если есть вопросы.';
+ try{if(ok){let nb;
+  if(k==='top'){const fee=rd(q.a*FT),net=rd(q.a-fee);nb={bal:rd(b.bal+net),tx:L({k:'top',a:q.a,fee,net,t:now},b.tx)};await addFee(fee);msg=`✅ Пополнение зачислено: +${net} ₽`}
+  if(k==='out'){if(q.a>b.bal)return toast('Сумма больше баланса пользователя');nb={bal:rd(b.bal-q.a),tx:L({k:'out',a:q.a,t:now},b.tx)};msg=`✅ Вывод ${q.a} ₽ отправлен на вашу карту`}
+  if(k==='buy'){if(q.price>b.bal||!q.seller||q.seller===u)return toast('Нельзя провести: не хватает денег у покупателя');const oid='o'+now.toString(36);
+   await db.doc('orders/'+u).set(Object.assign({},ords[u]||{},{[oid]:{title:q.title,price:q.price,seller:q.seller,sname:q.sname||'',st:'hold',t:now}}));nb={bal:rd(b.bal-q.price),tx:L({k:'buy',a:q.price,t:now},b.tx)};msg=`✅ Оплачено: ${q.price} ₽ удержано до подтверждения. Получите товар и нажмите «Получил» в профиле.`;chatNote(`🛒 Покупатель оплатил «${q.title}» (${q.price} ₽). Деньги удержаны: выдайте товар, выплата после подтверждения покупателя.`,q.seller).catch(()=>{})}
+  if(k==='conf'){await payOrder(u,q.oid,1);msg='✅ Сделка закрыта, продавцу выплачено.'}
+  if(nb)await db.doc('balances/'+u).set(nb)}
+ const rest=Object.assign({},r);delete rest.id;delete rest[k];await db.doc('reqs/'+u).set(rest);await chatNote(msg,u);toast(ok?'Готово':'Отклонено')}catch(x){toast('Не удалось выполнить')}}
+function open(html){$('#sh').innerHTML=html;$('#ov').classList.add('show')}
+function close(){$('#ov').classList.remove('show');dm=null;if(typeof tun==='function'){tun();tun=null}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2600)}
+function detail(id){const l=all().find(x=>x.id===id);if(!l)return;const p=G[l.game],c=cname(l.cat);
+ open(`<div class="im">${pic(l,1)}</div><span class="tag">${esc(p.n)} · ${c[1]} ${c[0]}</span>${l.demo?' <span class="tag">пример</span>':''}<h3 style="margin-top:10px">${esc(l.title)}</h3><div class="price" style="font-size:26px">${money(l.price)}</div><p>${esc(l.desc)}</p><p class="sel" style="text-align:left">Продавец: <b>${esc(l.seller)}</b> · ★ ${Number(l.rate)||'новый'} · ${Number(l.sales)||0} продаж</p><div class="row"><button class="btn ghost" data-a="close">Закрыть</button>${!l.uid||l.uid===uid?'':`<button class="btn ghost" data-dm="${esc(l.uid)}" data-name="${esc(l.seller)}">Написать</button><button class="btn" data-a="buy2" data-pid="${esc(l.id)}">Купить за ${money(l.price)}</button>`}</div><p class="note">Оплата с баланса. Деньги уходят продавцу после подтверждения сделки администратором, комиссия с продажи 1,5%.</p>${(owner||(uid&&l.uid===uid))&&!l.demo?`<button class="btn ghost" data-a="del" data-id="${esc(l.id)}" style="width:100%;margin-top:10px">Удалить объявление</button>`:''}`)}
+function fillCats(){const p=G[$('#fg').value];$('#fc').innerHTML=p.cats.map(k=>`<option value="${k}">${CATS[k][1]} ${CATS[k][0]}</option>`).join('')}
+function sell(){const hid=location.hash.startsWith('#g-')?location.hash.slice(3):'';
+ const opt=g=>P.filter(x=>x.g===g[0]).map(x=>`<option value="${x.id}" ${x.id===hid?'selected':''}>${esc(x.n)}</option>`).join('');
+ open(`<h3>Выставить объявление</h3><label for="fg">Игра, соцсеть или ИИ</label><select id="fg"><optgroup label="Игры">${opt(['game'])}</optgroup><optgroup label="Соцсети">${opt(['soc'])}</optgroup><optgroup label="ИИ">${opt(['ai'])}</optgroup></select><label for="fc">Категория</label><select id="fc"></select><label for="ft">Название</label><input id="ft" maxlength="80" placeholder="Например: 500 Telegram Stars"><label for="fd">Описание</label><textarea id="fd" maxlength="400" placeholder="Что именно вы продаёте, условия, сроки"></textarea><label for="fp">Цена, ₽</label><input id="fp" type="number" min="1" max="1000000" inputmode="numeric"><label for="fs">Ваше имя на сайте</label><input id="fs" maxlength="30" value="${esc(prof?prof.name:'')}">${assets?'<label for="fi">Фото (необязательно, до 5 МБ)</label><input id="fi" type="file" accept="image/png,image/jpeg,image/webp">':''}<div class="err" id="fe"></div><div class="row"><button class="btn ghost" data-a="close">Отмена</button><button class="btn" data-a="post">Опубликовать</button></div><p class="note" id="fn"></p>`);
+ fillCats();$('#fg').addEventListener('change',fillCats);
+ $('#fn').textContent=db?'Объявление увидят все посетители сайта.':'Общая база недоступна: объявление будет видно только вам.'}
+async function post(){const e=$('#fe'),t=$('#ft').value.trim(),d=$('#fd').value.trim(),p=Math.round(+$('#fp').value),s=$('#fs').value.trim(),f=$('#fi')&&$('#fi').files[0];
+ if(t.length<4)return e.textContent='Напишите название, минимум 4 символа.';
+ if(!(p>=1&&p<=1000000))return e.textContent='Укажите цену от 1 до 1 000 000 ₽.';
+ if(!s)return e.textContent='Укажите, как вас называть.';
+ if(f&&f.size>5242880)return e.textContent='Фото слишком большое, до 5 МБ.';
+ if(db&&!authed)return e.textContent='Войдите в аккаунт во вкладке «Профиль».';
+ const l={game:$('#fg').value,cat:$('#fc').value,title:t,desc:d||'Без описания.',price:p,seller:s,rate:0,sales:0,t:Date.now(),uid:uid||''};
+ const id='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ try{if(f&&assets){e.textContent='Загружаю фото…';l.img=(await assets.upload(f)).id}
+  if(db){if(!uid)throw 0;await db.doc('listings/'+uid).set({items:Object.assign({},lst[uid]||{},{[id]:l})})}else{live.push({...l,id})}
+  close();toast('Объявление опубликовано');const same=location.hash==='#g-'+l.game;location.hash='g-'+l.game;if(same||!db)view()}
+ catch(x){e.textContent='Не удалось сохранить. Возможно, у вас нет прав добавлять объявления.'}}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='home'||d.a==='home'){location.hash='';cat='all';sort='new';q='';$('#q').value='';view()}
+ else if(b.id==='add'||d.a==='sell')sell();
+ else if(d.g){cat='all';sort='new';location.hash='g-'+d.g}
+ else if(d.grp){grp=d.grp;view()}
+ else if(d.c){cat=d.c;view()}
+ else if(d.a==='sort'){sort=sort==='p'?'new':'p';view()}
+ else if(d.a==='del')delListing(d.id)
+ else if(d.id)detail(d.id)
+ else if(d.a==='close')close()
+  else if(d.a==='post')post()
+ else if(b.id==='adm')admin()
+ else if(d.a==='saveadm')saveAdm()
+ else if(d.a==='rb')rmBanner(d.pid)
+ else if(d.nav!==undefined)goNav(d.nav)
+ else if(d.a==='sendsup')sendSupport()
+ else if(d.a==='saveprof')saveProf()
+ else if(d.a==='editprof')meForm($('#view'))
+ else if(d.a==='supp')supp()
+ else if(d.a==='thr')thr(d.x)
+ else if(d.a==='reply')reply()
+ else if(d.a==='pubnews')pubNews()
+ else if(d.a==='delnews')delNews(d.x)
+ else if(d.a==='topup')topUp()
+ else if(d.a==='topsend')topSend()
+ else if(d.a==='payout')payOut()
+ else if(d.a==='outsend')outSend()
+ else if(d.a==='buy2')buyNow(d.pid)
+ else if(d.a==='inbox')inbox()
+ else if(d.a==='login')doLogin()
+ else if(d.a==='logout')signOut()
+ else if(d.a==='signup')signUp()
+ else if(d.a==='signin')signIn()
+ else if(d.at){atab=d.at;$('#view').innerHTML='';authView($('#view'))}
+ else if(d.a==='accts')accts()
+ else if(d.a==='mods')modsView()
+ else if(d.a==='modadd')modAdd()
+ else if(d.a==='modrm')modRm(d.u)
+ else if(d.ct){ctab=d.ct;$('#view').innerHTML='';chatsView($('#view'))}
+ else if(d.a==='oconf')confirmOrder(d.oid)
+ else if(d.a==='ord')ordAct(d.u,d.oid,d.pay==='1')
+ else if(d.a==='dec')decide(d.u,d.k,d.ok==='1')});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+$('#q').addEventListener('input',e=>{q=e.target.value;view()});
+addEventListener('hashchange',()=>{cat='all';view()});
+view();
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;
+ c.use('assets').then(a=>{assets=a}).catch(()=>{});
+ let U=null;try{U=await c.use('user')}catch(x){}owner=!!(U&&await U.isOwner());$('#adm').hidden=!owner;uid=U&&U.id?await U.id():null;db=await c.use('db');if(!db)return;
+ db.collection('news').orderBy('t','desc').limit(30).onSnapshot(s=>{news=s.docs.map(d=>({id:d.id,...d.data()}));if(location.hash==='#news')view()},()=>{});
+ if(uid){db.collection('notices/'+uid+'/msgs').orderBy('t').onSnapshot(s=>{notes=s.docs.map(d=>d.data());renderMsgs()},()=>{});cred={};credLoaded=true;authed=true;db.doc('orders/'+uid).onSnapshot(s=>{myord=s.exists?s.data():{};if(location.hash==='#me')meView($('#view'),1)},()=>{});db.doc('reqs/'+uid).onSnapshot(s=>{myreq=s.exists?s.data():{};if(location.hash==='#me')meView($('#view'),1)},()=>{});db.doc('balances/'+uid).onSnapshot(s=>{wal=s.exists?s.data():{bal:0,tx:[]};if(location.hash==='#me')meView($('#view'),1)},()=>{});db.doc('profiles/'+uid).onSnapshot(s=>{prof=s.exists?s.data():null;if(location.hash==='#me')meView($('#view'),1)},()=>{});db.collection('support/'+uid+'/msgs').orderBy('t').onSnapshot(s=>{msgs=s.docs.map(d=>({id:d.id,...d.data()}));renderMsgs()},()=>{})}
+ if(owner){db.collection('profiles').onSnapshot(s=>{profs=s.docs.map(d=>d.data()).sort((a,b)=>b.t-a.t)},()=>{});db.collection('reqs').onSnapshot(s=>{allreqs=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.top||r.out||r.buy||r.conf);if(allreqs.length>pn)toast('Новая заявка');pn=allreqs.length;$('#adm').textContent='Админ'+(pn?' ('+pn+')':'');auto();if(dm==='inbox')inbox()},()=>{});db.collection('balances').onSnapshot(s=>{bals={};s.docs.forEach(d=>bals[d.id]=d.data());auto()},()=>{});db.collection('orders').onSnapshot(s=>{ords={};s.docs.forEach(d=>ords[d.id]=d.data());auto();if(dm==='inbox')inbox()},()=>{});db.doc('fees/total').onSnapshot(s=>{fees=s.exists?s.data().sum:0},()=>{})}
+ if(0)db.collection('support').orderBy('t','desc').onSnapshot(s=>{threads=s.docs.map(d=>({id:d.id,...d.data()}));if(dm==='list')suppList()},()=>{});db.doc('settings/staff').onSnapshot(s=>{staff=s.exists?s.data():{};mod=!!(uid&&staff.mods&&staff.mods[uid]);$('#adm').hidden=!(owner||mod);if(owner&&staff.owner!==uid)db.doc('settings/staff').set({owner:uid,mods:staff.mods||{}}).catch(()=>{});
+ if((owner||mod)&&!thSub){thSub=1;db.collection('support').orderBy('t','desc').onSnapshot(x=>{threads=x.docs.map(d=>({id:d.id,...d.data()}));if(dm==='list')suppList()},()=>{})}
+ if(mod&&!owner&&!pSub){pSub=1;db.collection('profiles').onSnapshot(x=>{profs=x.docs.map(d=>d.data()).sort((a,b)=>b.t-a.t)},()=>{})}
+ if(location.hash==='#me')meView($('#view'),1);renderMsgs()},()=>{});db.doc('settings/site').onSnapshot(s=>{S=s.exists?(s.data()||{}):{};applyS();view()},()=>{});
+ db.collection('listings').onSnapshot(s=>{lst={};s.docs.forEach(d=>lst[d.id]=d.data().items||{});live=s.docs.flatMap(d=>Object.entries(d.data().items||{}).map(([k,v])=>({...v,id:k,uid:d.id}))).filter(l=>G[l.game]&&CATS[l.cat]);view()},()=>{})}catch(x){db=null}})();
+
+const myLogin=()=>((SES&&SES.user.email)||'').split('@')[0];
+function authView(v){const reg=atab==='up';v.innerHTML=`<span id="pn" hidden></span><h2>${reg?'Регистрация':'Вход'}</h2><div class="chips"><button class="chip ${reg?'':'on'}" data-at="in">Вход</button><button class="chip ${reg?'on':''}" data-at="up">Регистрация</button></div><div class="nw">${reg?'<label for="rg">Логин (латиница, цифры, _)</label><input class="q" id="rg" maxlength="20" style="width:100%">':''}<label for="rl">Почта</label><input class="q" id="rl" type="email" autocomplete="email" style="width:100%">${reg?`<label for="rn">Имя на сайте</label><input class="q" id="rn" maxlength="30" style="width:100%"><label for="ra">О себе</label><textarea class="q" id="ra" maxlength="200" style="width:100%;min-height:70px"></textarea>`:''}<label for="rp">Пароль${reg?' (от 6 символов)':''}</label><input class="q" id="rp" type="password" autocomplete="${reg?'new-password':'current-password'}" style="width:100%">${reg?'<label for="rp2">Повторите пароль</label><input class="q" id="rp2" type="password" style="width:100%">':''}<div class="err" id="re"></div><button class="btn" data-a="${reg?'signup':'signin'}" style="margin-top:10px">${reg?'Зарегистрироваться':'Войти'}</button></div>`}
+async function signUp(){const l=$('#rl').value.trim().toLowerCase(),n=$('#rn').value.trim(),a=$('#ra').value.trim(),p=$('#rp').value,e=$('#re');
+ if(!/^\S+@\S+\.\S+$/.test(l))return e.textContent='Введите настоящую почту.';if(n.length<2)return e.textContent='Имя: минимум 2 символа.';if(p.length<6)return e.textContent='Пароль: минимум 6 символов.';if(p!==$('#rp2').value)return e.textContent='Пароли не совпадают.';
+ const g=$('#rg').value.trim().toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(g))return e.textContent='Логин: 3–20 символов, латиница, цифры, _.';
+ const{data:busy}=await sb.from('docs').select('id').eq('parent','profiles').eq('data->>login',g).limit(1);if(busy&&busy.length)return e.textContent='Такой логин уже занят.';
+ e.textContent='Регистрирую…';const{data,error}=await sb.auth.signUp({email:l,password:p});
+ if(error)return e.textContent=/registered|exists/i.test(error.message)?'Эта почта уже занята.':'Ошибка: '+error.message;if(!data.session)return e.textContent='Выключите Confirm email в настройках Supabase.';
+ await sb.from('docs').upsert({parent:'profiles',id:data.user.id,data:{name:n,about:a,login:g,t:Date.now()}});location.reload()}
+async function signIn(){const l=$('#rl').value.trim().toLowerCase(),e=$('#re');e.textContent='Вхожу…';let error;try{({error}=await Promise.race([sb.auth.signInWithPassword({email:l,password:$('#rp').value}),new Promise((_,no)=>setTimeout(no,15000))]))}catch(x){return e.textContent='База не отвечает. Проверьте интернет и проект в Supabase.'}if(error)return e.textContent='Неверная почта или пароль.';location.reload()}
+async function signOut(){try{localStorage.removeItem('sb-eshvruruhetqxrhyrnlq-auth-token')}catch(e){}location.hash='';location.reload()}
+function meForm(v){v.innerHTML=`<h2>${prof?'Изменить профиль':'Создайте профиль'}</h2><div class="nw"><label for="pn">Имя на сайте</label><input class="q" id="pn" maxlength="30" style="width:100%" value="${esc(prof?prof.name:'')}"><label for="pa">О себе</label><textarea class="q" id="pa" maxlength="200" style="width:100%;min-height:80px">${esc(prof?prof.about||'':'')}</textarea><div class="err" id="pe"></div><button class="btn" data-a="saveprof" style="margin-top:10px">Сохранить</button></div>`}
+async function saveProf(){const n=$('#pn').value.trim(),a=$('#pa').value.trim(),e=$('#pe');if(n.length<2)return e.textContent='Имя: минимум 2 символа.';
+ try{const t=(prof&&prof.t)||Date.now(),l=(prof&&prof.login)||myLogin();await db.doc('profiles/'+uid).set({name:n,about:a,login:l,t});prof={name:n,about:a,login:l,t};toast('Сохранено');meView($('#view'),1)}catch(x){e.textContent='Не удалось сохранить.'}}
+</script>
+
+<script>
+let chs=[],chOn=false,tab={g:0,b:0,s:0};
+function secs(v){if(!authed||!v.querySelector('.prof'))return;let box=v.querySelector('#secs');if(!box){box=document.createElement('div');box.id='secs';v.appendChild(box)}
+ const os=Object.entries(owner?ords:{[uid]:myord||{}}).flatMap(([u,m])=>Object.values(m||{}).map(o=>({...o,u}))),done=o=>o.st!=='hold';
+ const row=(t,p)=>`<div class="th"><span>${esc(t||'Товар')}</span><b class="price">${rub(p)}</b></div>`;
+ const data={g:['Мои товары',all().filter(l=>l.uid===uid),os.filter(o=>o.seller===uid&&o.st==='done')],
+  b:['Покупки',os.filter(o=>o.u===uid&&!done(o)),os.filter(o=>o.u===uid&&done(o))],
+  s:['Продажи',os.filter(o=>o.seller===uid&&!done(o)),os.filter(o=>o.seller===uid&&done(o))]};
+ box.innerHTML=Object.entries(data).map(([k,[n,...l]])=>`<h2>${n}</h2><div class="chips">${['Активные','Завершённые'].map((x,i)=>`<button class="chip ${tab[k]===i?'on':''}" data-tab="${k}${i}">${x}</button>`).join('')}</div>${l[tab[k]].map(o=>row(o.title||o.t,o.price||o.p)).join('')||'<div class="empty">Пусто</div>'}`).join('')}
+function chView(v){if(!db){v.innerHTML='<div class="empty">Загрузка…</div>';return}
+ if(!chOn){chOn=true;db.collection('channels').onSnapshot(s=>{chs=s.docs.map(d=>({id:d.id,...d.data()}));if(location.hash==='#ch')view()},()=>toast('Нет доступа к каналам'))}
+ v.innerHTML='<h2>Каналы</h2>'+(uid?'<button class="btn" data-ch="new">Создать канал</button>':'')+(chs.map(c=>`<div class="nw"><b>${esc(c.name)}</b><p>${esc(c.about||'')}</p>${(c.posts||[]).map(p=>`<div class="bb">${esc(p.x)}</div>`).join('')}${c.uid===uid?`<div class="row"><input class="q" id="p_${c.id}" placeholder="Новая история"><button class="btn" data-ch="post" data-id="${c.id}">Опубликовать</button></div><div class="row"><button class="btn ghost" data-ch="edit" data-id="${c.id}">Изменить</button><button class="btn ghost" data-ch="del" data-id="${c.id}">Удалить</button></div>`:''}</div>`).join('')||'<div class="empty">Каналов пока нет</div>')}
+function chForm(c){open(`<h3>Канал</h3><label>Название</label><input id="cn" value="${esc(c?c.name:'')}"><label>Описание</label><textarea id="ca">${esc(c?c.about:'')}</textarea><div class="row"><button class="btn ghost" data-a="close">Закрыть</button><button class="btn" data-ch="save" data-id="${c?c.id:''}">Сохранить</button></div>`)}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-tab],[data-ch]');if(!t)return;
+ if(t.dataset.tab){tab[t.dataset.tab[0]]=+t.dataset.tab[1];return secs(document.querySelector('#view'))}
+ const a=t.dataset.ch,id=t.dataset.id,c=chs.find(x=>x.id===id),ref=i=>db.doc('channels/'+i);
+ try{if(a==='new')return chForm();if(a==='edit')return chForm(c);
+ if(a==='del'){if(t.dataset.ok)return await ref(id).delete();t.dataset.ok=1;t.textContent='Точно удалить?';return}
+ if(a==='save'){const n=document.querySelector('#cn').value.trim();if(!n)return toast('Введите название');await ref(id||crypto.randomUUID()).set({...(c||{uid,posts:[]}),id:undefined,name:n,about:document.querySelector('#ca').value});close()}
+ if(a==='post'){const x=document.getElementById('p_'+id).value.trim();if(x)await ref(id).set({uid:c.uid,name:c.name,about:c.about,posts:[...(c.posts||[]),{x,t:Date.now()}].slice(-30)})}
+ }catch(err){toast('База не разрешила запись')}});
+if(location.hash==='#ch'||location.hash==='#me')view();
+new MutationObserver(()=>{if(location.hash==='#me')secs(document.querySelector('#view'))}).observe(document.querySelector('#view'),{childList:true});
+</script>
+
+<script>
+let dms=[],dmOn=false,dmStop=null,dmCur=null;
+function dmList(){const v=document.querySelector('#view');if(location.hash!=='#chats'||!authed||!uid)return;
+ if(!dmOn){dmOn=true;db.collection('dm').onSnapshot(s=>{dms=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);dmList()},()=>toast('Нет доступа к личным чатам'))}
+ let box=v.querySelector('#dms');if(!box){box=document.createElement('div');box.id='dms';v.appendChild(box)}
+ box.innerHTML='<h2>Личные чаты</h2>'+(dms.map(c=>{const o=c.u.find(x=>x!==uid);return`<button class="th" data-dm="${esc(o)}" data-name="${esc(c.n[o])}"><b>${esc(c.n[o])}</b><span class="sel">${esc((c.last||'').slice(0,30))}</span></button>`}).join('')||'<div class="empty">Напишите продавцу из объявления</div>')}
+function dmOpen(other,name){if(need())return;const id=[uid,other].sort().join('_');dmCur={id,other,name};if(dmStop)dmStop();
+ open(`<h3>${esc(name)}</h3><div class="cm" id="dmm"></div><div class="cin"><input id="dmi" maxlength="1000" placeholder="Сообщение"><button class="btn" data-send="1">→</button></div><div class="row"><button class="btn ghost" data-a="close">Закрыть</button></div>`);
+ dmStop=db.collection('dm/'+id+'/msgs').onSnapshot(s=>{const m=document.querySelector('#dmm');if(!m||dmCur.id!==id)return;m.innerHTML=s.docs.map(d=>d.data()).sort((a,b)=>a.t-b.t).map(x=>`<div class="bb ${x.from===uid?'me':''}">${esc(x.x)}</div>`).join('');m.scrollTop=m.scrollHeight},()=>toast('Нет доступа к чату'))}
+async function dmSend(){const i=document.querySelector('#dmi'),x=i.value.trim();if(!x)return;i.value='';const t=Date.now(),{id,other,name}=dmCur;
+ try{await db.doc('dm/'+id).set({u:[uid,other],n:{[uid]:(prof&&prof.name)||'Гость',[other]:name},last:x,t});await db.doc('dm/'+id+'/msgs/'+crypto.randomUUID()).set({from:uid,x,t})}catch(e){i.value=x;toast('Не отправилось')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dm],[data-send]');if(!b)return;if(b.dataset.send)return dmSend();dmOpen(b.dataset.dm,b.dataset.name)});
+new MutationObserver(()=>{if(!document.querySelector('#dms'))dmList()}).observe(document.querySelector('#view'),{childList:true});
+dmList();
+</script>
+
+<style>
+:root,:root[data-theme]{--bg:#080716!important;--sf:rgba(255,255,255,.08)!important;--ink:#f3f1ff!important;--mut:#b4aed8!important;--ln:rgba(255,255,255,.16)!important;--ac:#9d85ff!important;--on:#fff!important;--pr:#ffb454!important;--soft:rgba(255,255,255,.1)!important;color-scheme:dark}
+.empty{backdrop-filter:blur(18px)}
+body{background:radial-gradient(circle at 10% 8%,#5b3df5aa,transparent 38%),radial-gradient(circle at 95% 45%,#ff4f9a66,transparent 40%),radial-gradient(circle at 20% 95%,#14c8ff66,transparent 42%),#080716!important;background-attachment:fixed!important;color:#f3f1ff}
+header,#nav,#sh,.card,.nw,.th,.chip,.btn.ghost,input,textarea,select{background:rgba(255,255,255,.07)!important;backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.25)}
+.card,.nw{border-radius:24px!important;overflow:hidden;transition:transform .2s}.card:active{transform:scale(.96)}
+.btn:not(.ghost){background:linear-gradient(135deg,#7c5cff,#d45cff)!important;color:#fff!important;box-shadow:0 8px 24px #7c5cff66;border-radius:16px!important}
+.chip.on{background:rgba(255,255,255,.9)!important;color:#12102a!important}
+#view{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+#nav{touch-action:none;user-select:none;-webkit-user-select:none;border-radius:40px!important}
+#nav::before{content:"";position:absolute;left:var(--px,0);width:var(--pw,0);top:6px;bottom:6px;border-radius:32px;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);transition:left .35s cubic-bezier(.3,1.4,.5,1),transform .2s;pointer-events:none}
+#nav.drag::before{transition:transform .2s;transform:scale(1.12)}
+#nav button{background:transparent!important;color:#cfcbee!important;position:relative;box-shadow:none!important}#nav button.on{color:#fff!important}
+#sh{background:rgba(20,16,48,.78)!important;border-radius:28px 28px 0 0!important}
+#sh:has(.ar) .row>.btn.ghost{flex:1 1 40%;padding:18px 10px;border-radius:20px}
+#sh .ar{padding:12px;margin:8px 0;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+#splash{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#06050f;transition:opacity .5s;font:700 34px ui-monospace,Menlo,monospace;color:#fff;text-shadow:0 0 18px #9d7bff}
+#splash span::after{content:"▌";color:#9d7bff;animation:bl .7s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+</style>
+<script>
+(()=>{const d=document.createElement('div');d.id='splash';d.innerHTML='<span></span>';document.body.appendChild(d);let i=0;const w='nexoku.net';
+const t=setInterval(()=>{d.firstChild.textContent=w.slice(0,++i);if(i===w.length){clearInterval(t);setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),500)},700)}},130)})();
+(()=>{const n=document.querySelector('#nav');let x0=null,drag=false,block=false;
+const place=()=>{const b=n.querySelector('button.on')||n.querySelector('button');if(!b)return;n.style.setProperty('--px',b.offsetLeft+'px');n.style.setProperty('--pw',b.offsetWidth+'px')};
+new MutationObserver(place).observe(n,{childList:true});addEventListener('resize',place);setTimeout(place,100);
+n.addEventListener('pointerdown',e=>{x0=e.clientX;drag=false});
+addEventListener('pointermove',e=>{if(x0===null)return;if(Math.abs(e.clientX-x0)>8)drag=true;if(!drag)return;n.classList.add('drag');const w=parseFloat(n.style.getPropertyValue('--pw'))||60;n.style.setProperty('--px',Math.max(4,Math.min(n.clientWidth-w-4,e.clientX-n.getBoundingClientRect().left-w/2))+'px')});
+const end=e=>{if(x0===null)return;x0=null;n.classList.remove('drag');if(!drag)return;const b=[...n.querySelectorAll('button')].sort((a,c)=>{const m=q=>{const r=q.getBoundingClientRect();return Math.abs(r.left+r.width/2-e.clientX)};return m(a)-m(c)})[0];block=false;goNav(b.dataset.nav);place();block=true;setTimeout(()=>block=false,50)};
+addEventListener('pointerup',end);addEventListener('pointercancel',end);
+n.addEventListener('click',e=>{if(block){e.stopPropagation();e.preventDefault()}},true)})();
+(()=>{const K='nx_accounts',T='sb-eshvruruhetqxrhyrnlq-auth-token';
+const get=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}},put=a=>{try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}};
+let cur=null;const save=s=>{if(!s||!s.user)return;cur=s.user.id;const a=get();a[cur]={mail:s.user.email,a:s.access_token,r:s.refresh_token};put(a);draw()};
+function draw(){const v=document.querySelector('#view');if(location.hash!=='#me')return;const l=Object.entries(get());let b=v.querySelector('#accs');if(!l.length)return;if(!b){b=document.createElement('div');b.id='accs';b.className='nw';b.style.cssText='padding:14px;margin:14px 0';cur?v.appendChild(b):v.prepend(b)}
+const h='<b>Сохранённые аккаунты</b>'+l.map(([id,x])=>`<div class="row"><button class="btn ghost" data-acc="${id}">${esc(x.mail)}${id===cur?' ✓':''}</button><button class="btn ghost" data-rm="${id}">✕</button></div>`).join('')+(cur?'<button class="btn" data-acc="new">Добавить аккаунт</button>':'<p>Нажмите на аккаунт, чтобы войти без пароля.</p>');if(b.innerHTML!==h)b.innerHTML=h}
+sb.auth.getSession().then(r=>save(r.data.session));sb.auth.onAuthStateChange((e,s)=>save(s));
+new MutationObserver(()=>{if(!document.querySelector('#accs'))draw()}).observe(document.querySelector('#view'),{childList:true});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-acc],[data-rm]');if(!b)return;const a=get(),id=b.dataset.acc||b.dataset.rm;
+if(b.dataset.rm){delete a[id];put(a);document.querySelector('#accs').remove();return draw()}
+if(id==='new'){localStorage.removeItem(T);return location.reload()}
+if(id===cur)return;const r=await sb.auth.setSession({access_token:a[id].a,refresh_token:a[id].r});if(r.error){delete a[id];put(a);toast('Сессия устарела, войдите заново');return draw()}save(r.data.session);location.reload()})})();
+</script>
+
+<style>
+#view:has(>#secs)>:not(#secs):not(#accs){display:none!important}
+.wl{display:flex;align-items:center;gap:14px;width:100%;padding:18px;font-size:22px;font-weight:700;margin:12px 0}.wl i{margin-left:auto;font-style:normal}
+.ph{display:flex;gap:18px;align-items:center;margin:16px 0}.av{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font:700 34px sans-serif;background:linear-gradient(135deg,#7c5cff,#ff5f8f)}
+.ph h2{margin:0}.ph small{display:block;color:var(--mut);margin-top:4px}
+.tb{display:flex;gap:8px;overflow-x:auto;margin:10px 0}.tb button{flex:none;padding:12px 20px;border-radius:30px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14)}
+.tb button.on{background:linear-gradient(135deg,#6a5cff,#b05cff);color:#fff}
+.gd{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:20px}.gd .it{min-width:0}.gd .im{border-radius:16px;overflow:hidden;aspect-ratio:1}.gd .im img,.gd .im svg{width:100%;height:100%;object-fit:cover}
+.gd b{display:block;margin:6px 0 2px}.pv{width:100%;max-height:180px;object-fit:cover;border-radius:16px;margin:8px 0}
+</style>
+<script>
+let pt='g',pd=0;
+secs=function(v){if(!authed||!uid||!prof||!v.querySelector('.prof')){v.classList.remove('pf');const o=v.querySelector('#secs');if(o)o.remove();return}
+ let box=v.querySelector('#secs');if(!box){box=document.createElement('div');box.id='secs';v.prepend(box)}v.classList.add('pf');
+ const w=v.querySelector('[data-a=topup]'),card=w&&w.closest('div:not(.row)'),sum=(card&&card.querySelector('.price')||{}).textContent||'0 ₽';
+ const os=Object.entries(owner?ords:{[uid]:myord||{}}).flatMap(([u,m])=>Object.values(m||{}).map(o=>({...o,u}))),mine=all().filter(l=>l.uid===uid);
+ const L={g:[mine,os.filter(o=>o.seller===uid&&o.st==='done')],b:[os.filter(o=>o.u===uid&&o.st==='hold'),os.filter(o=>o.u===uid&&o.st!=='hold')],s:[os.filter(o=>o.seller===uid&&o.st==='hold'),os.filter(o=>o.seller===uid&&o.st!=='hold')]}[pt][pd];
+ const h=`<button class="nw wl" data-pf="wal">👛 ${esc(sum)}<i>›</i></button><div class="ph"><div class="av">${esc((prof.name||'?')[0])}</div><div><h2>${esc(prof.name)}</h2><small>${owner?'владелец':mod?'модератор':'пользователь'} · отзывов пока нет</small><small>на nexoku.net${prof.t?' с '+new Date(prof.t).toLocaleDateString('ru-RU',{month:'long',year:'numeric'}):''}</small></div></div>
+ <div class="row"><button class="btn ghost" data-a="editprof">Изменить профиль</button><button class="btn ghost" data-a="logout">Выйти</button></div>
+ <div class="tb">${[['g','Мои товары'],['b','Покупки'],['s','Продажи']].map(([k,n])=>`<button class="${pt===k?'on':''}" data-pf="t${k}">${n}</button>`).join('')}</div>
+ <div class="tb">${['Активные','Завершённые'].map((n,i)=>`<button class="${pd===i?'on':''}" data-pf="d${i}">${n}</button>`).join('')}</div>
+ <div class="gd">${L.map(o=>{const own=pt==='g'&&!pd;return`<div class="it">${own?`<div class="im" data-id="${esc(o.id)}">${pic(o)}</div>`:''}<b>${money(o.price||o.p)}</b><span>${esc(o.title||o.t||'Товар')}</span>${own?`<button class="btn ghost" data-pf="e${esc(o.id)}">Изменить</button>`:''}</div>`}).join('')||'<div class="empty">Пусто</div>'}</div>`;
+ if(box.dataset.h!==h){box.dataset.h=h;box.innerHTML=h}};
+function edit(id){const l=(lst[uid]||{})[id];if(!l)return toast('Товар не найден');
+ open(`<h3>Изменить товар</h3>${okImg(l)?`<img class="pv" src="${BLOB}${l.img}">`:''}<label>Фото</label><input type="file" id="ef" accept="image/png,image/jpeg,image/webp"><label>Название</label><input id="et" maxlength="80" value="${esc(l.title)}"><label>Цена, ₽</label><input id="ep" type="number" min="1" value="${Number(l.price)}"><label>Описание</label><textarea id="ed" maxlength="1000">${esc(l.desc||'')}</textarea><div class="row"><button class="btn ghost" data-a="close">Отмена</button><button class="btn" data-pf="v${esc(id)}">Сохранить</button></div>`)}
+async function saveEd(id,btn){const l={...lst[uid][id]},q=x=>document.querySelector(x);l.title=q('#et').value.trim();l.price=Math.round(+q('#ep').value);l.desc=q('#ed').value.trim();if(!l.title||!(l.price>0))return toast('Укажите название и цену');
+ btn.disabled=true;try{const f=q('#ef').files[0];if(f)l.img=(await assets.upload(f)).id;await db.doc('listings/'+uid).set({items:{...lst[uid],[id]:l}});close();toast('Сохранено')}catch(e){btn.disabled=false;toast('Не удалось сохранить')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;const k=b.dataset.pf[0],x=b.dataset.pf.slice(1),v=document.querySelector('#view');
+ if(b.dataset.pf==='wal')return open('<h3>Кошелёк</h3><div class="row"><button class="btn" data-a="topup">Пополнить</button><button class="btn ghost" data-a="payout">Вывести</button></div><div class="row"><button class="btn ghost" data-a="close">Закрыть</button></div>');
+ if(k==='e')return edit(x);if(k==='v')return saveEd(x,b);if(k==='t')pt=x;if(k==='d')pd=+x;secs(v)});
+document.addEventListener('change',e=>{const i=e.target;if(i.type!=='file'||!i.closest('#sh')||!i.files[0])return;let p=i.previousElementSibling;if(!p||!p.matches('img.pv.new')){p=document.createElement('img');p.className='pv new';i.before(p)}p.src=URL.createObjectURL(i.files[0])});
+new MutationObserver(()=>{const a=document.querySelector('#ta');if(!a||document.querySelector('#qk'))return;const q=document.createElement('div');q.id='qk';q.className='tb';q.innerHTML=[100,300,500,1000,5000].map(n=>`<button>${n} ₽</button>`).join('');a.after(q);
+ const show=()=>{const n=+a.value||0,c=Math.round(n*FT*100)/100;document.querySelector('#tn').textContent=n?`Переводите ${money(n)}. Комиссия ${money(c)}, на баланс придёт ${money(n-c)}.`:'Комиссия с пополнения 2%.'};
+ a.oninput=show;q.onclick=e=>{const b=e.target.closest('button');if(b){a.value=parseInt(b.textContent);show()}}}).observe(document.querySelector('#sh'),{childList:true});
+if(location.hash==='#me')view();
+</script>
+
+<style>
+:root,:root[data-theme]{--bg:#000!important;--ink:#fff!important;--mut:#9a9a9a!important;--ac:#fff!important;--on:#000!important;--pr:#fff!important}
+html{background:#000!important}body{background:transparent!important}
+body::before{content:"";position:fixed;inset:-40px;z-index:-1;background:radial-gradient(circle at 20% 10%,#ffffff2b,transparent 35%),radial-gradient(circle at 90% 70%,#ffffff1c,transparent 40%),linear-gradient(#ffffff0d 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,#ffffff0d 1px,transparent 1px) 0 0/34px 34px;animation:dr 14s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(34px,34px)}}
+.btn:not(.ghost),.tb button.on,.chip.on{background:#fff!important;color:#000!important;box-shadow:0 0 22px #ffffff40!important}
+.btn.ghost,#nav button,a{color:#fff!important}#sh{background:rgba(14,14,14,.86)!important}
+header i,.av,#splash{filter:grayscale(1)}.av{background:linear-gradient(135deg,#fff,#666)!important;color:#000}#splash{text-shadow:0 0 18px #fff}#splash span::after{color:#fff}
+.card,.wl{position:relative;overflow:hidden}.card::after,.wl::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff30,transparent);transform:skewX(-20deg);animation:sh 4.5s infinite;pointer-events:none}@keyframes sh{60%,100%{left:140%}}
+.rp{position:fixed;width:14px;height:14px;margin:-7px;border-radius:50%;border:1px solid #fff;pointer-events:none;z-index:99;animation:rp .5s forwards}@keyframes rp{to{transform:scale(5);opacity:0}}
+.hero{background:radial-gradient(circle at 90% 0,#ffffff55,transparent 50%),linear-gradient(135deg,#262626,#050505)!important;border:1px solid #ffffff33}
+.wb{font-size:40px;font-weight:800}.tx{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #ffffff1f}.st button{font-size:32px;background:none;color:#fff}
+</style>
+<script>
+cv=function(p,seed,big){if(/^[0-9a-f]{32}$/.test(p.b||''))return `<img src="${BLOB}${p.b}" alt="">`;const h=hs(seed+p.id),n=esc(p.n),fs=Math.min(46,480/p.n.length);
+ return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#0b0b0b"/><g stroke="#fff" fill="none" opacity=".22">${[1,2,3,4,5,6].map(i=>h%2?`<circle cx="${60+h%200}" cy="${40+h%90}" r="${i*30}"/>`:`<path d="M${i*60-120} 220L${i*60+60} -20" stroke-width="${1+i%3*5}"/>`).join('')}</g><text x="160" y="${100+fs/3}" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="${fs}" fill="#fff">${n}</text></svg>`};
+addEventListener('pointerdown',e=>{const d=document.createElement('div');d.className='rp';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),500)});
+let rvs=[],rvOn=false,rvN=5;
+function rvSub(){if(rvOn||!db)return;rvOn=true;db.collection('reviews').onSnapshot(s=>{rvs=s.docs.map(d=>({id:d.id,...d.data()}));rvDec()},()=>{rvOn=false})}
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+function rvInfo(u){const l=rvs.filter(r=>r.to===u);return l.length?`★ ${(l.reduce((a,r)=>a+r.stars,0)/l.length).toFixed(1)} · отзывов: ${l.length}`:'отзывов пока нет'}
+function rvList(u){return rvs.filter(r=>r.to===u).sort((a,b)=>b.t-a.t).slice(0,10).map(r=>`<div class="nw" style="padding:12px;margin:8px 0"><b>${esc(r.name)}</b> ${stars(Math.min(5,Math.max(1,r.stars|0)))}<p>${esc(r.text)}</p></div>`).join('')}
+function rvDec(){const sh=document.querySelector('#sh'),dm=sh.querySelector('.price')&&sh.querySelector('[data-dm]');
+ if(dm){let b=sh.querySelector('#rvb');if(!b){b=document.createElement('div');b.id='rvb';sh.appendChild(b)}const h=`<b>${rvInfo(dm.dataset.dm)}</b>${rvList(dm.dataset.dm)}`;if(b.innerHTML!==h)b.innerHTML=h}
+ const sm=document.querySelector('#secs .ph small');if(sm&&uid){const t=(owner?'владелец':mod?'модератор':'пользователь')+' · '+rvInfo(uid);if(sm.textContent!==t)sm.textContent=t}
+ const todo=Object.entries(myord||{}).filter(([i,o])=>o.st==='done'&&!rvs.some(r=>r.id===uid+'_'+i)),sec=document.querySelector('#secs');
+ if(sec&&!sec.querySelector('#rvt')&&todo.length){const d=document.createElement('div');d.id='rvt';d.innerHTML=todo.map(([i,o])=>`<button class="btn" style="width:100%;margin:6px 0" data-rv="${esc(i)}">★ Оценить: ${esc(o.title)}</button>`).join('');sec.appendChild(d)}}
+function wallet(){const w=wal||{bal:0,tx:[]},held=Object.values(myord||{}).filter(o=>o.st==='hold').reduce((a,o)=>a+o.price,0),N={buy:'Покупка',sale:'Продажа',ref:'Возврат',top:'Пополнение',out:'Вывод'};
+ open(`<h3>Кошелёк</h3><div class="nw" style="padding:20px"><span>Доступно</span><div class="wb">${money(w.bal)}</div><span>В сделках: ${money(held)}</span></div><div class="row"><button class="btn" data-a="topup">＋ Пополнить</button><button class="btn ghost" data-a="payout">↑ Вывести</button></div><h3>История</h3>${(w.tx||[]).slice(0,20).map(x=>`<div class="tx"><span>${N[x.k]||'Операция'}<br><small>${new Date(x.t).toLocaleDateString('ru-RU')}</small></span><b>${['buy','out','pay'].includes(x.k)?'−':'+'}${money(x.net||x.a)}</b></div>`).join('')||'<div class="empty">Операций пока нет</div>'}<div class="row"><button class="btn ghost" data-a="close">Закрыть</button></div>`)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-pf="wal"],[data-rv],[data-star],[data-rvs]');if(!b)return;
+ if(b.dataset.pf){e.stopPropagation();return wallet()}
+ if(b.dataset.rv){rvN=5;return open(`<h3>Отзыв о продавце</h3><div class="st">${[1,2,3,4,5].map(i=>`<button data-star="${i}">★</button>`).join('')}</div><textarea id="rvx" maxlength="500" placeholder="Как прошла сделка?"></textarea><div class="row"><button class="btn ghost" data-a="close">Отмена</button><button class="btn" data-rvs="${esc(b.dataset.rv)}">Отправить</button></div>`)}
+ if(b.dataset.star){rvN=+b.dataset.star;return document.querySelectorAll('[data-star]').forEach(x=>x.textContent=+x.dataset.star<=rvN?'★':'☆')}
+ const oid=b.dataset.rvs;try{await db.doc('reviews/'+uid+'_'+oid).set({from:uid,to:myord[oid].seller,oid,name:prof.name,stars:rvN,text:document.querySelector('#rvx').value.trim(),t:Date.now()});close();toast('Отзыв отправлен');const t=document.querySelector('#rvt');if(t)t.remove()}catch(x){toast('Отзыв не отправился')}},true);
+new MutationObserver(()=>{rvSub();rvDec()}).observe(document.querySelector('#sh'),{childList:true});
+new MutationObserver(()=>{rvSub();rvDec()}).observe(document.querySelector('#view'),{childList:true,subtree:true});
+setTimeout(()=>{rvSub();view()},900);
+</script>
+
+<style>
+#ov.show:has([data-a="mods"]){inset:0!important;bottom:0!important;z-index:200!important;padding:0!important;background:#000!important;display:block!important}
+#ov.show:has([data-a="mods"]) #sh{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;margin:0!important;border-radius:0!important;border:0!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#000!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;transform:none!important;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 0!important}
+#sh:has([data-a="mods"]) .row:has([data-a="saveadm"]){position:sticky;bottom:0;background:#000;padding:12px 0 calc(env(safe-area-inset-bottom,0px) + 16px);margin:0;z-index:2}
+html:has(#ov.show [data-a="mods"]),html:has(#ov.show [data-a="mods"]) body{overflow:hidden}
+</style>
+</body>
+</html>
